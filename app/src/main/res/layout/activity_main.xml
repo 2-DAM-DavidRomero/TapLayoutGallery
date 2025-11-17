@@ -9,14 +9,30 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
+    <Toolbar
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/toolBar">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="My Application"
+            android:textSize="25dp"
+            android:textColor="@color/white"/>
+
+    </Toolbar>
+
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/tabLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:tabIndicatorColor="@android:color/holo_blue_light"
-        android:background="@android:color/holo_purple"
+        android:background="@color/toolBar"
+        app:tabTextColor="@color/white"
         app:tabMode="fixed"
-        app:tabGravity="fill">
+        app:tabGravity="fill"
+        >
 
 
     </com.google.android.material.tabs.TabLayout>
@@ -25,6 +41,8 @@
         android:id="@+id/viewPager"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"/>
+        android:layout_weight="1">
+
+    </androidx.viewpager2.widget.ViewPager2>
 
 </LinearLayout>
