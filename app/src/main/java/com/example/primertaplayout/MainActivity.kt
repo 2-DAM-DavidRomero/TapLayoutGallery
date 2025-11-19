@@ -19,6 +19,35 @@ class MainActivity : AppCompatActivity() {
         val tabLayout = findViewById<TabLayout>(R.id.tabLayout)
         val viewPager = findViewById<ViewPager2>(R.id.viewPager)
         viewPager.adapter = MiPagerAdapter(this)
+        viewPager.setPageTransformer { page, position ->
+            page.cameraDistance = 20000f
+
+            when {
+                position < -1 -> {
+                    page.alpha = 0f
+                }
+
+                position <= 0 -> {
+                    // Página que sale hacia la izquierda
+                    page.alpha = 1f
+                    page.pivotX = page.width.toFloat()
+                    page.pivotY = (page.height / 2).toFloat()
+                    page.rotationY = 90 * position
+                }
+
+                position <= 1 -> {
+                    // Página que entra desde la derecha
+                    page.alpha = 1f
+                    page.pivotX = 0f
+                    page.pivotY = (page.height / 2).toFloat()
+                    page.rotationY = 90 * position
+                }
+
+                else -> {
+                    page.alpha = 0f
+                }
+            }
+        }
 
 
 
